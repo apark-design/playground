@@ -217,11 +217,21 @@ export const Backtest: React.FC<BacktestProps> = ({ rule, enabledNow, onBack, on
               : "Start applying to new claims as they post. You can pause anytime."}
           </div>
         </div>
-        <button className={`bre-btn ${enabledNow ? "bre-btn-ghost" : "bre-btn-primary"}`} onClick={onEnable}>
-          {enabledNow
-            ? <><Icon name="close" size={14} /> Pause rule</>
-            : <><Icon name="check" size={14} color="#fff" /> Enable rule</>}
-        </button>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button
+            className="bre-btn bre-btn-primary"
+            style={enabledNow ? { background: "var(--green-600)", borderColor: "var(--green-600)" } : undefined}
+            onClick={() => { if (!enabledNow) onEnable(); }}
+          >
+            <Icon name="check" size={14} color="#fff" />
+            {enabledNow ? "Enabled" : "Enable rule"}
+          </button>
+          {enabledNow && (
+            <button className="bre-btn bre-btn-ghost" onClick={onEnable}>
+              <Icon name="close" size={14} /> Pause rule
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
